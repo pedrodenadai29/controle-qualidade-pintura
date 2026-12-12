@@ -1,5 +1,7 @@
 # Monitoramento da Qualidade da Pintura
 
+**Visibilidade:** pública · **Branch principal:** `main` · **Categoria:** ferramenta Python de análise de qualidade
+
 Script em Python para registrar medições de qualidade de pintura por veículo e turno, manter históricos separados para dia e noite e gerar gráficos de evolução com limites e faixas de referência.
 
 ## Funcionalidades
