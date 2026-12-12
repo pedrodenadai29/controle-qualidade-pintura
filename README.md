@@ -1,177 +1,86 @@
-# 🎨 Controle de Qualidade da Pintura
+# Monitoramento da Qualidade da Pintura
 
-Este projeto tem como objetivo analisar e monitorar a qualidade da pintura automotiva ao longo do tempo, com base em dados históricos e critérios técnicos de avaliação. Através da geração de gráficos e métricas, é possível identificar padrões de desempenho, desvios e oportunidades de melhoria nos turnos de produção.
+Script em Python para registrar medições de qualidade de pintura por veículo e turno, manter históricos separados para dia e noite e gerar gráficos de evolução com limites e faixas de referência.
 
----
+## Funcionalidades
 
-## ⚙️ Como Funciona?
+- Registro manual de medições no terminal.
+- Exclusão de um registro existente por meio do comando `remover`.
+- Armazenamento separado dos dados dos turnos DIA e NOITE em arquivos TXT.
+- Gráfico independente para cada turno, com uma série por veículo.
+- Destaque do maior e do menor valor do conjunto de dados.
+- Linhas de referência configuradas no código: limites em 70 e 90 e faixa ideal entre 75 e 85.
+- Exportação dos gráficos em PNG com resolução de 600 DPI.
 
-1. ## 🧠 Funcionalidades
+## Formato dos dados
 
-- Leitura e processamento de dados históricos de pintura.
-  
-- Geração automática de gráficos com limites de controle e faixas de qualidade perfeita.
-  
-- Análise individual por turno (dia e noite).
-  
-- Destaque visual para picos e vales de qualidade.
-  
-- Anotações explicativas com intervenções técnicas realizadas.
-  
-- Exportação de gráficos com alta resolução em PNG.
+Cada linha dos arquivos TXT deve seguir o padrão:
 
-2. 📥 **Entrada e Edição de Dados**
-   
-   - Os dados são registrados manualmente pelo terminal no seguinte formato:
-     
-     ```
-     DD/MM/AAAA, Veículo, Métrica
-     ```
-   - Também é possível **remover dados** digitando:
-     
-     ```
-     remover DD/MM/AAAA, Veículo, Métrica
-     ```
-   - Os dados são salvos em dois arquivos de texto:
-     
-     - `DADOS_PINTURA_DIA.txt` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/DADOS-PINTURA-DIA.txt))
-       
-     - `DADOS_PINTURA_NOITE.txt` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/DADOS-PINTURA-NOITE.txt))
-       
-     - Os arquivos `.txt` atualizados são copiados para a área de trabalho.
+~~~text
+DD/MM/AAAA, Veículo, Métrica
+~~~
 
-4. 📊 **Geração de Gráficos**
-   
-   - Os gráficos mostram a **evolução da métrica de qualidade da pintura** ao longo do tempo.
-     
-   - Linhas horizontais indicam:
-     
-     - Limite inferior/superior de qualidade
-       
-     - Faixa ideal de qualidade
-       
-   - Destaques automáticos:
-     
-     - 📈 Pico (maior valor)
-       
-     - 📉 Vale (menor valor)
-       
-   - Inclui anotações técnicas sobre o processo de pintura.
+Para adicionar um registro, informe a linha no terminal. Para remover, use:
 
-6. 💾 **Exportação Automática**
-   
-   - Os gráficos são salvos automaticamente na **área de trabalho** com nomes como (data baseada na atual):
-     
-     - `PINTURA_DIA_31-03-2025.png` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/PINTURA-DIA-31-03-2025.png))
-       
-     - `PINTURA_NOITE_31-03-2025.png` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/PINTURA-NOITE-31-03-2025.png))
-     
----
+~~~text
+remover DD/MM/AAAA, Veículo, Métrica
+~~~
 
-## 🧪 Detalhes Técnicos
+Pressione Enter para encerrar a entrada do turno DIA e avançar para NOITE. Pressione Enter novamente para finalizar a entrada e permitir a geração dos gráficos.
 
-- 📌 O sistema considera métricas entre 0 e 130%.
-  
-- A **métrica de qualidade** é obtida por meio de um **equipamento de ultrassom** que mede a **espessura da camada de tinta** em **micrômetros**. Essa métrica indica se a tinta aplicada está:
-  
-  - Muito fina (valores baixos)
-    
-  - Muito grossa (valores altos)
-    
-  - Ideal (próximo de **80 microns**, considerado o valor perfeito)
+## Arquivos do projeto
 
-- As anotações técnicas incluídas no gráfico:
-  
-  ```
-  Utilização de 2 bicos de pintura (1,3mm - fundo e 1,8mm - tinta).
-  
-  Aplicação de 2 camadas de fundo e 2 camadas de tinta.
-  
-  Controle da viscosidade da tinta preta tornando-a mais espessa.
-  
-  Utilização de iluminação adicional fixa e portátil.
-  ```
-  
----
+| Arquivo | Finalidade |
+| --- | --- |
+| `PINTURA-DIA-E-NOITE.py` | Script de entrada, atualização dos dados e geração dos gráficos. |
+| `DADOS-PINTURA-DIA.txt` | Histórico de exemplo do turno DIA. |
+| `DADOS-PINTURA-NOITE.txt` | Histórico de exemplo do turno NOITE. |
+| `PINTURA-DIA-31-03-2025.png` e `PINTURA-NOITE-31-03-2025.png` | Exemplos de gráficos. |
+| `previa-dados.png`, `previa-graficos.png`, `previa-script.png` | Imagens de referência. |
 
-## 🚀 Passo a Passo da Execução
+## Configuração necessária antes de executar
 
-### 📁 Preparar os Arquivos
+O script possui um diretório de dados fixado no início do arquivo:
 
-⚠️ Ambos os arquivos devem estar na área de trabalho:
+~~~python
+diretorio = r'C:\Users\pcicilini.CORP\PROGRAMAS EM PYTHON\PINTURA'
+~~~
 
-#### `DADOS_PINTURA_DIA.txt` e `DADOS_PINTURA_NOITE.txt`
+Altere esse caminho para a pasta que contém os arquivos de dados no seu computador.
 
-- Arquivos onde os dados são armazenados e atualizados.
-  
-- O script irá gerar e atualizar automaticamente conforme as entradas.
+O código procura os nomes `DADOS_PINTURA_DIA.txt` e `DADOS_PINTURA_NOITE.txt` (com sublinhado). Os arquivos de exemplo deste repositório usam hífens (`DADOS-PINTURA-DIA.txt` e `DADOS-PINTURA-NOITE.txt`). Copie/renomeie os exemplos para os nomes esperados ou ajuste as variáveis `arquivo_nome_dia` e `arquivo_nome_noite` no script.
 
-![Prévia dos Dados do Dia e Noite](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/preview-dados.png)
+Os arquivos atualizados também são copiados para a Área de Trabalho do usuário. Os gráficos são salvos ali com os nomes `PINTURA_DIA_DD-MM-YYYY.png` e `PINTURA_NOITE_DD-MM-YYYY.png`.
 
-#### `PINTURA-DIA-E-NOITE.py`
+## Instalação e execução
 
-- Script principal do projeto que deve estar na mesma pasta (preferencialmente na área de trabalho).
+Requisitos: Python 3.8 ou superior, Pandas, Matplotlib e NumPy.
 
-![Prévia do Script](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/preview-script.png)
+~~~bash
+pip install pandas matplotlib numpy
+python PINTURA-DIA-E-NOITE.py
+~~~
 
-### ▶️ Rodar o Programa
+Execute em um terminal interativo, pois o programa solicita entradas durante a execução.
 
-1. **Tenha o Python instalado**
-   
-   Recomendado: Python 3.8+
+## Critérios atualmente configurados
 
-3. **Instale as dependências do projeto:**
+| Referência | Valor |
+| --- | ---: |
+| Limite inferior | 70 |
+| Início da faixa ideal | 75 |
+| Fim da faixa ideal | 85 |
+| Limite superior | 90 |
+| Faixa do eixo vertical | 30 a 130 |
 
-   No terminal (ou prompt de comando), execute o comando:
+O código rotula os valores de pico e vale com o símbolo `%`, mas os arquivos TXT armazenam somente um número e não registram a unidade física. Confirme a unidade e a interpretação da métrica no processo antes de tratar os limites como micrômetros ou como outro padrão metrológico.
 
-   ```bash
-   pip install pandas matplotlib numpy
-   ```
+![Dados de exemplo](previa-dados.png)
 
-4. **Execute o programa:**
+![Gráficos de dia e noite](previa-graficos.png)
 
-   No terminal (ou prompt de comando), navegue até a área de trabalho onde o arquivo `.py` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/PINTURA-DIA-E-NOITE.py)) deve estar localizado e execute o comando abaixo:
+## Observações
 
-   ```bash
-   python PINTURA-DIA-E-NOITE.py
-   ```
-   Após a execução do script, os arquivos de saída serão gerados na mesma pasta onde o programa foi executado.
-
-5. **Entrada de Dados:**
-
-   O terminal solicitará que você insira ou remova dados com base no padrão:
-   
-   ```
-   DD/MM/AAAA, Veículo, Métrica
-   
-   remover DD/MM/AAAA, Veículo, Métrica
-   ```
-
-   Após a inserção ou remoção, os dados serão atualizados nos arquivos `.txt` e os gráficos serão gerados automaticamente.
-
-   ![Prévia dos Gráficos Diurno e Noturno](https://github.com/azedokilmi/controle-qualidade-pintura/blob/main/preview-graficos.png)
-
-### 🖱️ Executável OneFile (.exe)
-
-Para facilitar o uso diário e tornar o processo mais prático, foi gerado um executável "onefile" (.exe) que pode ser rodado diretamente com dois cliques, sem a necessidade de abrir o prompt de comando ou programas de codagem como JupyterLab ou VS Code.
-
-📂 O arquivo `.exe` está localizado na área de trabalho do Windows, e ao executá-lo, o processo funciona normalmente como se estivesse rodando o script `.py`.
-
----
-
-## 💡 Melhorias Futuras
-
-- Interface gráfica (GUI) para facilitar entrada de dados.
-  
-- Exportação em PDF dos relatórios.
-  
-- Dashboard interativo para análise de tendências.
-  
-- Integração com sistemas MES/ERP.
-
----
-
-## ✍️ Autor
-
-Feito com dedicação por Pedro Cicilini de Nadai 💪\
-GitHub: [@azedokilmi](https://github.com/azedokilmi)
+- O script utiliza caminhos locais do Windows; ajuste-os antes de executar em outro computador.
+- Os arquivos TXT versionados são históricos de exemplo. Faça uma cópia de segurança antes de substituir ou editar a base de dados.
+- As faixas 70/90 e 75/85 são parâmetros presentes no código, não uma validação automática de conformidade do processo.
