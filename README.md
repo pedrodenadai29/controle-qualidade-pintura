@@ -1,77 +1,42 @@
-# Monitoramento da Qualidade da Pintura
+# Paint Quality Monitoring
 
-**Demonstração:** Script Python local com exemplos TXT sintéticos.
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/controle-qualidade-pintura/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/controle-qualidade-pintura/actions)
+## Overview
 
-Ferramenta Python de análise de qualidade para registrar medições de pintura por veículo e turno, manter históricos separados para dia e noite e gerar gráficos de evolução com limites e faixas de referência. A publicação utiliza dados sintéticos de demonstração.
+Local Python tool for recording industrial paint measurements by vehicle and shift, reviewing historical trends and generating quality charts. The public example data are synthetic.
 
-## Funcionalidades
+## Features
 
-- Registro manual de medições no terminal.
-- Exclusão de registros pelo comando `remover`.
-- Armazenamento separado dos turnos DIA e NOITE em arquivos TXT.
-- Gráfico independente por turno, com uma série por veículo.
-- Destaque do maior e do menor valor.
-- Linhas de referência e faixa ideal configuradas no código.
-- Exportação dos gráficos em PNG com resolução de 600 DPI.
+- Interactive measurement entry and removal; separate day/night TXT histories.
+- Vehicle-level time series, peak/low markers, reference limits and ideal ranges.
+- 600-DPI PNG charts for each shift.
 
-## Arquivos do projeto
+## Visual demonstration
 
-| Arquivo | Finalidade |
-| --- | --- |
-| [PINTURA-DIA-E-NOITE.py](PINTURA-DIA-E-NOITE.py) | Entrada, atualização dos dados e geração dos gráficos. |
-| [DADOS-PINTURA-DIA.txt](DADOS-PINTURA-DIA.txt) | Exemplo sintético do turno DIA. |
-| [DADOS-PINTURA-NOITE.txt](DADOS-PINTURA-NOITE.txt) | Exemplo sintético do turno NOITE. |
+The script generates real charts locally from synthetic TXT inputs. No reviewed screenshot is currently included.
 
-## Requisitos e execução
+## Technology stack
 
-Requisitos: Python 3.8 ou superior, Pandas, Matplotlib e NumPy. Abra um terminal na pasta do projeto:
+Python, Pandas, Matplotlib and NumPy. Local text-file persistence.
 
-~~~bash
+## Installation and usage
+
+Requires Python 3.8+ as documented; installed package compatibility depends on resolved versions.
+
+```bash
 python -m pip install -r requirements.txt
 python PINTURA-DIA-E-NOITE.py
-~~~
+```
 
-O programa solicita entradas em um terminal interativo.
+Enter `DD/MM/YYYY, Vehicle, Metric` using the actual input format `DD/MM/AAAA, Veículo, Métrica`. Use `remover` followed by the record to remove it; press Enter on an empty line to finish each shift. `PINTURA_DIRETORIO` selects the input directory; `PINTURA_SAIDA` selects the output directory (default `dados/`). The legacy underscore TXT filenames are also accepted.
 
-### Configuração dos caminhos
+## Data, security and limitations
 
-| Variável de ambiente | Finalidade | Padrão |
-| --- | --- | --- |
-| `PINTURA_DIRETORIO` | Pasta dos arquivos TXT de entrada | Pasta do script |
-| `PINTURA_SAIDA` | Pasta dos gráficos e cópias | Subpasta `dados/` do diretório de entrada |
+The configured reference limits are 70 and 90, with an ideal range of 75–85 and a chart range of 30–130. The stored metric is numeric; confirm the actual measurement unit and interpretation before applying these limits. The charts do not establish automatic metrological compliance. Keep real measurement data outside Git and back up local input files. The current tree uses synthetic examples; older operational materials were removed from the current tree but remain subject to history review.
 
-Não é necessário alterar caminhos absolutos no código. Os nomes antigos `DADOS_PINTURA_DIA.txt` e `DADOS_PINTURA_NOITE.txt` continuam aceitos e têm prioridade se existirem na pasta de entrada.
+## Project documentation
 
-## Formato e registro dos dados
+[Main script](PINTURA-DIA-E-NOITE.py) · [Day sample](DADOS-PINTURA-DIA.txt) · [Night sample](DADOS-PINTURA-NOITE.txt) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
-Cada linha dos arquivos TXT segue o padrão:
-
-~~~text
-DD/MM/AAAA, Veículo, Métrica
-~~~
-
-Para adicionar um registro, informe a linha no terminal. A data deve ser válida, o veículo não pode estar vazio e a métrica deve ser um número finito. Registros inválidos na leitura do histórico são sinalizados pela linha, sem serem descartados silenciosamente. Para remover, use:
-
-~~~text
-remover DD/MM/AAAA, Veículo, Métrica
-~~~
-
-Pressione Enter sem digitar uma linha para encerrar a entrada do turno DIA e avançar para NOITE. Pressione Enter novamente para finalizar a entrada e gerar os gráficos.
-
-## Critérios atualmente configurados
-
-| Referência | Valor |
-| --- | ---: |
-| Limite inferior | 70 |
-| Início da faixa ideal | 75 |
-| Fim da faixa ideal | 85 |
-| Limite superior | 90 |
-| Faixa do eixo vertical | 30 a 130 |
-
-O código rotula os valores de pico e vale com o símbolo `%`, mas os TXT armazenam somente um número, sem unidade física. Confirme a unidade e a interpretação da métrica antes de tratar os limites como micrômetros ou outro padrão metrológico. As faixas são parâmetros do script, não uma validação automática de conformidade.
-
-## Dados e publicação — 13/12/2026
-
-Os arquivos de entrada versionados são exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Faça uma cópia dos TXT antes de editar ou substituir a base; para dados reais autorizados, configure uma pasta local fora do Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
+The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
