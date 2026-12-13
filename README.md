@@ -1,6 +1,6 @@
 # Paint Quality Monitoring
 
-[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/controle-qualidade-pintura/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
+[Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/paint-quality-monitoring/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
