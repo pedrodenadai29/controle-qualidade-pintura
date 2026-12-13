@@ -1,5 +1,9 @@
 # Monitoramento da Qualidade da Pintura
 
+**Demonstração:** Script Python local com exemplos TXT sintéticos.
+
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/controle-qualidade-pintura/actions)
+
 Ferramenta Python de análise de qualidade para registrar medições de pintura por veículo e turno, manter históricos separados para dia e noite e gerar gráficos de evolução com limites e faixas de referência. A publicação utiliza dados sintéticos de demonstração.
 
 ## Funcionalidades
