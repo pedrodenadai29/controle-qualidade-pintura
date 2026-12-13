@@ -5,18 +5,19 @@ import numpy as np
 from datetime import datetime
 
 # Diretório onde os arquivos estão localizados
-diretorio = r'C:\Users\pcicilini.CORP\PROGRAMAS EM PYTHON\PINTURA'
+diretorio = os.environ.get('PINTURA_DIRETORIO', os.path.dirname(os.path.abspath(__file__)))
 
 # Arquivo de dados do dia
-arquivo_nome_dia = 'DADOS_PINTURA_DIA.txt'
+arquivo_nome_dia = 'DADOS_PINTURA_DIA.txt' if os.path.exists(os.path.join(diretorio, 'DADOS_PINTURA_DIA.txt')) else 'DADOS-PINTURA-DIA.txt'
 caminho_completo_dia = os.path.join(diretorio, arquivo_nome_dia)
 
 # Arquivo de dados da noite
-arquivo_nome_noite = 'DADOS_PINTURA_NOITE.txt'
+arquivo_nome_noite = 'DADOS_PINTURA_NOITE.txt' if os.path.exists(os.path.join(diretorio, 'DADOS_PINTURA_NOITE.txt')) else 'DADOS-PINTURA-NOITE.txt'
 caminho_completo_noite = os.path.join(diretorio, arquivo_nome_noite)
 
 # Diretório da área de trabalho para salvar as cópias dos arquivos TXT
-desktop_diretorio = os.path.join(os.path.expanduser("~"), 'Desktop')
+desktop_diretorio = os.environ.get('PINTURA_SAIDA', os.path.join(diretorio, 'dados'))
+os.makedirs(desktop_diretorio, exist_ok=True)
 
 # Arquivos de destino na área de trabalho
 arquivo_nome_desktop_dia = 'DADOS_PINTURA_DIA.txt'

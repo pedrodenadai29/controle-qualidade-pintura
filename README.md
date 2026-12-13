@@ -35,24 +35,12 @@ Pressione Enter para encerrar a entrada do turno DIA e avançar para NOITE. Pres
 | Arquivo | Finalidade |
 | --- | --- |
 | `PINTURA-DIA-E-NOITE.py` | Script de entrada, atualização dos dados e geração dos gráficos. |
-| `DADOS-PINTURA-DIA.txt` | Histórico de exemplo do turno DIA. |
-| `DADOS-PINTURA-NOITE.txt` | Histórico de exemplo do turno NOITE. |
-| `PINTURA-DIA-31-03-2025.png` e `PINTURA-NOITE-31-03-2025.png` | Exemplos de gráficos. |
-| `previa-dados.png`, `previa-graficos.png`, `previa-script.png` | Imagens de referência. |
+| `DADOS-PINTURA-DIA.txt` | Exemplo sintético do turno DIA. |
+| `DADOS-PINTURA-NOITE.txt` | Exemplo sintético do turno NOITE. |
 
-## Configuração necessária antes de executar
+## Configuração e execução
 
-O script possui um diretório de dados fixado no início do arquivo:
-
-~~~python
-diretorio = r'C:\Users\pcicilini.CORP\PROGRAMAS EM PYTHON\PINTURA'
-~~~
-
-Altere esse caminho para a pasta que contém os arquivos de dados no seu computador.
-
-O código procura os nomes `DADOS_PINTURA_DIA.txt` e `DADOS_PINTURA_NOITE.txt` (com sublinhado). Os arquivos de exemplo deste repositório usam hífens (`DADOS-PINTURA-DIA.txt` e `DADOS-PINTURA-NOITE.txt`). Copie/renomeie os exemplos para os nomes esperados ou ajuste as variáveis `arquivo_nome_dia` e `arquivo_nome_noite` no script.
-
-Os arquivos atualizados também são copiados para a Área de Trabalho do usuário. Os gráficos são salvos ali com os nomes `PINTURA_DIA_DD-MM-YYYY.png` e `PINTURA_NOITE_DD-MM-YYYY.png`.
+O diretório padrão de entrada é a pasta do projeto. Configure `PINTURA_DIRETORIO` para usar outra pasta. Os TXT com os nomes antigos com sublinhado continuam aceitos. Os gráficos e cópias são salvos em `dados/`; configure `PINTURA_SAIDA` para escolher outra pasta.
 
 ## Instalação e execução
 
@@ -77,12 +65,16 @@ Execute em um terminal interativo, pois o programa solicita entradas durante a e
 
 O código rotula os valores de pico e vale com o símbolo `%`, mas os arquivos TXT armazenam somente um número e não registram a unidade física. Confirme a unidade e a interpretação da métrica no processo antes de tratar os limites como micrômetros ou como outro padrão metrológico.
 
-![Dados de exemplo](previa-dados.png)
 
-![Gráficos de dia e noite](previa-graficos.png)
 
 ## Observações
 
 - O script utiliza caminhos locais do Windows; ajuste-os antes de executar em outro computador.
 - Os arquivos TXT versionados são históricos de exemplo. Faça uma cópia de segurança antes de substituir ou editar a base de dados.
 - As faixas 70/90 e 75/85 são parâmetros presentes no código, não uma validação automática de conformidade do processo.
+
+## Publicação segura — 13/12/2026
+
+Os arquivos de entrada incluídos nesta versão contêm somente exemplos sintéticos. Imagens, PDFs e planilhas operacionais anteriores foram retirados da árvore atual. Gráficos e relatórios podem ser gerados localmente com os exemplos. Dados reais devem ficar em pasta local ignorada pelo Git. A remoção da versão atual **não remove cópias dos commits antigos**; a auditoria de histórico registra essa pendência separadamente.
+
+`PINTURA_DIRETORIO` define a pasta dos TXT; `PINTURA_SAIDA` define a pasta de saída. Os nomes de entrada com sublinhados continuam aceitos quando já existem.
