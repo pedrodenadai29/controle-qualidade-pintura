@@ -1,4 +1,5 @@
 import os
+import math
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
@@ -24,6 +25,18 @@ arquivo_nome_desktop_dia = 'DADOS_PINTURA_DIA.txt'
 arquivo_nome_desktop_noite = 'DADOS_PINTURA_NOITE.txt'
 caminho_completo_desktop_dia = os.path.join(desktop_diretorio, arquivo_nome_desktop_dia)
 caminho_completo_desktop_noite = os.path.join(desktop_diretorio, arquivo_nome_desktop_noite)
+
+def validar_medicao(linha):
+    """Valida formato, data, identificação e valor numérico finito."""
+    data, veiculo, metrica = (campo.strip() for campo in linha.split(','))
+    datetime.strptime(data, '%d/%m/%Y')
+    if not veiculo:
+        raise ValueError('O veículo não pode ficar vazio.')
+    valor = float(metrica)
+    if not math.isfinite(valor):
+        raise ValueError('A métrica deve ser um número finito.')
+    return data, veiculo, valor
+
 
 def adicionar_ou_apagar_dados(caminho_arquivo, periodo):
     print(f"\nDigite os dados do período {periodo} no formato: 'DD/MM/AAAA, Veículo, Métrica'")
@@ -60,9 +73,7 @@ def adicionar_ou_apagar_dados(caminho_arquivo, periodo):
                         print(f"Dados '{dados_remover}' não encontrados no arquivo.")
                 else:
                     # Adicionar os dados ao arquivo (apenas se válido)
-                    data, veiculo, metrica = entrada.split(',')
-                    datetime.strptime(data.strip(), '%d/%m/%Y')  # Valida a data
-                    float(metrica.strip())  # Valida a métrica como número
+                    validar_medicao(entrada)
                     linhas.append(entrada.strip() + '\n')
                     print("Dados adicionados com sucesso.")
                     # Reescrever o arquivo com os dados adicionados
@@ -108,12 +119,15 @@ def gerar_grafico(caminho_arquivo, caminho_imagem, periodo):
         # Ler os dados do arquivo
         with open(caminho_arquivo, 'r') as arquivo:
             linhas = arquivo.readlines()
-            for linha in linhas:
-                data, produto, metrica = linha.strip().split(',')
+            for numero_linha, linha in enumerate(linhas, start=1):
+                try:
+                    data, produto, metrica = validar_medicao(linha)
+                except ValueError as exc:
+                    raise ValueError(f'Medição inválida na linha {numero_linha}: {exc}') from exc
                 dados.append({
                     'Data': data,
                     'Produto': produto,
-                    'Metrica': float(metrica)
+                    'Metrica': metrica
                 })
 
         # Verificar se o arquivo original precisa ser atualizado na área de trabalho

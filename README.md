@@ -25,7 +25,7 @@ Ferramenta Python de análise de qualidade para registrar medições de pintura 
 Requisitos: Python 3.8 ou superior, Pandas, Matplotlib e NumPy. Abra um terminal na pasta do projeto:
 
 ~~~bash
-python -m pip install pandas matplotlib numpy
+python -m pip install -r requirements.txt
 python PINTURA-DIA-E-NOITE.py
 ~~~
 
@@ -48,7 +48,7 @@ Cada linha dos arquivos TXT segue o padrão:
 DD/MM/AAAA, Veículo, Métrica
 ~~~
 
-Para adicionar um registro, informe a linha no terminal. Para remover, use:
+Para adicionar um registro, informe a linha no terminal. A data deve ser válida, o veículo não pode estar vazio e a métrica deve ser um número finito. Registros inválidos na leitura do histórico são sinalizados pela linha, sem serem descartados silenciosamente. Para remover, use:
 
 ~~~text
 remover DD/MM/AAAA, Veículo, Métrica
